@@ -117,8 +117,8 @@ SolarWind-Forecaster/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/aryan11singh/SolarWind-Forecaster.git
-cd SolarWind-Forecaster
+git clone https://github.com/aryan11singh/Solar-Wind-Forecaster.git
+cd Solar-Wind-Forecaster
 ```
 
 ### 2. Install Dependencies
