@@ -25,11 +25,11 @@ jobs:
         
     - name: Check formatting with Black
       run: |
-        black --check src/ app.py
+        black --check --diff src/ app.py
         
     - name: Check import sorting with isort
       run: |
-        isort --check-only src/ app.py
+        isort --profile black --check-only --diff src/ app.py
         
     - name: Lint with flake8
       run: |

@@ -2,15 +2,14 @@ import argparse
 import json
 import os
 import re
-from datetime import datetime
-from urllib.request import urlopen, Request
+import time
 from dataclasses import dataclass
+from datetime import datetime
+from urllib.request import Request, urlopen
 
 import numpy as np
 import pandas as pd
 import tensorflow as tf
-import time
-
 from config import CONFIG
 from model_registry import register_model
 

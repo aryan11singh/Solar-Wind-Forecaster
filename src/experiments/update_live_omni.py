@@ -4,11 +4,10 @@ import math
 import os
 import time
 from datetime import timedelta
-from urllib.request import urlopen, Request
+from urllib.request import Request, urlopen
 
 import numpy as np
 import pandas as pd
-
 from build_dataset import FEATURE_COLS
 from config import CONFIG
 from data_quality import read_tail_csv

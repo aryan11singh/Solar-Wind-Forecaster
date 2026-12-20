@@ -1,10 +1,11 @@
-import streamlit as st
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
 import os
 import sys
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import streamlit as st
 
 sys.path.append(os.path.abspath("."))
 
@@ -31,12 +32,14 @@ def load_data():
     except FileNotFoundError:
         # Generate realistic mock data for portfolio demonstration if running on Streamlit Cloud
         dates = pd.date_range(end=pd.Timestamp.utcnow(), periods=2000, freq="1min")
-        df = pd.DataFrame({
-            "timestamp": dates,
-            "sym_h": np.random.normal(-15, 20, 2000),
-            "bz_gsm": np.random.normal(0, 5, 2000),
-            "speed": np.random.normal(450, 50, 2000)
-        })
+        df = pd.DataFrame(
+            {
+                "timestamp": dates,
+                "sym_h": np.random.normal(-15, 20, 2000),
+                "bz_gsm": np.random.normal(0, 5, 2000),
+                "speed": np.random.normal(450, 50, 2000),
+            }
+        )
         # Add a simulated storm
         df.loc[1500:1600, "sym_h"] = np.random.normal(-80, 10, 101)
         return df
@@ -86,7 +89,10 @@ elif view_mode == "Forecasting Dashboard":
         st.subheader("Model Prediction")
         try:
             if not os.path.exists("models/storm_model.joblib"):
-                preds = {"storm_risk_prob": round(np.random.uniform(0.1, 0.9), 2), "predicted_sym_h": round(np.random.normal(-30, 20), 2)}
+                preds = {
+                    "storm_risk_prob": round(np.random.uniform(0.1, 0.9), 2),
+                    "predicted_sym_h": round(np.random.normal(-30, 20), 2),
+                }
             else:
                 from src.model_inference import predict
 
