@@ -1,12 +1,11 @@
 import json
 import os
-from datetime import datetime
 from collections import deque
+from datetime import datetime
 from io import StringIO
 
 import numpy as np
 import pandas as pd
-
 from config import CONFIG
 
 CRITICAL_COLS = ["bz_gsm", "flow_speed", "proton_density"]

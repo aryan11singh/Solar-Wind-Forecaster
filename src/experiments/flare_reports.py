@@ -1,7 +1,7 @@
 import os
 import re
 from datetime import datetime, timedelta
-from typing import List, Dict
+from typing import Dict, List
 
 
 def _parse_date(token: str) -> datetime:

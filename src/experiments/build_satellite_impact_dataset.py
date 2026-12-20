@@ -6,7 +6,6 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 from openpyxl import load_workbook
-
 from train_dst_lstm_attention import FEATURE_COLS, _load_hourly_omni
 
 
